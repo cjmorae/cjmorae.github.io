@@ -3,6 +3,7 @@
 ---
 
 ![692f3ef2e1237_pexels-felix-mittermeier-1146134.jpg](/img/user/692f3ef2e1237_pexels-felix-mittermeier-1146134.jpg)
+new
 ---
 
 home: true
