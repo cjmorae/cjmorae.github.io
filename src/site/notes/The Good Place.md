@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"dg-permalink":"the-good-place","permalink":"/the-good-place/"}
+{"dg-publish":true,"dg-permalink":"the-good-place","permalink":"/the-good-place/","tags":["show","comedy","philosophy"]}
 ---
 
 
