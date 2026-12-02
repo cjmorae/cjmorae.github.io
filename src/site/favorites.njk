@@ -10,9 +10,16 @@ layout: layouts/note.njk
 
 
 
-{#- FAVORITES BOARD — pins every published note tagged show, movie, or game.
-    Cover comes from frontmatter `dg-cover` (weblinks work as-is). To add a
-    pin, just tag a note and publish — edit nothing here. -#}
+{#- FAVORITES BOARD — drop this file at src/site/favorites.njk in cjmorae.github.io
+    NO core template files need to be modified. Cover resolution is
+    self-contained (uses only built-in Nunjucks filters, no custom Eleventy
+    filter registration):
+      1. frontmatter `dg-cover` or `cover` (if the plugin preserves it)
+      2. the FIRST <img> in the rendered note body — extracted inline via
+         Nunjucks `split`, so just put ![poster](https://...) at the top
+         of the note body and it shows up here automatically.
+    To add a pin: tag a note, embed a picture at the top of the body,
+    publish — edit nothing here. -#}
 
 <div class="fav-board">
   <header class="fav-board-header">
@@ -34,7 +41,25 @@ layout: layouts/note.njk
       <h2 class="fav-section-title">{{ boardTag }}s</h2>
       <div class="fav-grid">
         {% for note in pins %}
-        {% set cover = note.data["dg-cover"] or note.data.cover %}
+        {#- Resolve cover: frontmatter keys first, then first <img> in the
+            rendered body (inline extraction — no custom filter needed). -#}
+        {% set cover = "" %}
+        {% if note.data["dg-cover"] %}
+          {% set cover = note.data["dg-cover"] %}
+        {% elif note.data.cover %}
+          {% set cover = note.data.cover %}
+        {% else %}
+          {% set content = note.templateContent %}
+          {% if content %}
+            {% set afterImg = (content | split("<img"))[1] %}
+            {% if afterImg %}
+              {% set afterSrc = (afterImg | split('src="'))[1] %}
+              {% if afterSrc %}
+                {% set cover = (afterSrc | split('"'))[0] %}
+              {% endif %}
+            {% endif %}
+          {% endif %}
+        {% endif %}
         <a class="fav-pin" href="{{ note.url | url }}">
           {% if cover %}
           <img class="fav-pin-cover" src="{{ cover }}" alt="{{ note.data.title or note.fileSlug }}" loading="lazy" />
