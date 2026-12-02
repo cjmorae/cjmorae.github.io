@@ -12,19 +12,18 @@ layout: layouts/note.njk
 
 {#- FAVORITES BOARD — drop this file at src/site/favorites.njk in cjmorae.github.io
     NO core template files need to be modified. Cover resolution is
-    self-contained (uses only built-in Nunjucks filters, no custom Eleventy
-    filter registration):
+    self-contained (uses only Nunjucks-supported method calls — indexOf and
+    substring — NO custom Eleventy filter registration, and no `split`
+    filter, which does NOT exist in Nunjucks):
       1. frontmatter `dg-cover` or `cover` (if the plugin preserves it)
-      2. the FIRST <img> in the rendered note body — extracted inline via
-         Nunjucks `split`, so just put ![poster](https://...) at the top
-         of the note body and it shows up here automatically.
+      2. the FIRST <img> in the rendered note body — extracted inline.
     To add a pin: tag a note, embed a picture at the top of the body,
     publish — edit nothing here. -#}
 
 <div class="fav-board">
   <header class="fav-board-header">
     <h1>the favorites board</h1>
-    <p>shows, movies & games worth keeping — pinned from my notes</p>
+    <p>shows, movies &amp; games worth keeping — pinned from my notes</p>
   </header>
 
   {% for boardTag in ["show", "movie", "game"] %}
@@ -51,12 +50,10 @@ layout: layouts/note.njk
         {% else %}
           {% set content = note.templateContent %}
           {% if content %}
-            {% set afterImg = (content | split("<img"))[1] %}
-            {% if afterImg %}
-              {% set afterSrc = (afterImg | split('src="'))[1] %}
-              {% if afterSrc %}
-                {% set cover = (afterSrc | split('"'))[0] %}
-              {% endif %}
+            {% set from = content.indexOf('src="') + 5 %}
+            {% set nextQuote = content.indexOf('"', from) %}
+            {% if nextQuote > -1 %}
+              {% set cover = content.substring(from, nextQuote) %}
             {% endif %}
           {% endif %}
         {% endif %}
