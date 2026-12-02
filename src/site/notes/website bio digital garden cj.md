@@ -6,7 +6,7 @@
 
 ---
 
-new
+hello
 ---
 
 ☆ cj morae ☆
