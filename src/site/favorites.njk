@@ -1,4 +1,4 @@
-***
+**
 
 
 permalink: /favorites/
@@ -10,20 +10,10 @@ layout: layouts/note.njk
 
 
 
-{#- FAVORITES BOARD — drop this file at src/site/favorites.njk in cjmorae.github.io
-    NO core template files need to be modified. Cover resolution is
-    self-contained (uses only Nunjucks-supported method calls — indexOf and
-    substring — NO custom Eleventy filter registration, and no `split`
-    filter, which does NOT exist in Nunjucks):
-      1. frontmatter `dg-cover` or `cover` (if the plugin preserves it)
-      2. the FIRST <img> in the rendered note body — extracted inline.
-    To add a pin: tag a note, embed a picture at the top of the body,
-    publish — edit nothing here. -#}
-
 <div class="fav-board">
   <header class="fav-board-header">
-    <h1>the favorites board</h1>
-    <p>shows, movies &amp; games worth keeping — pinned from my notes</p>
+    <h1>favorites board</h1>
+    <p>shows, movies &amp; games worth keeping — pinned Pinterest-style from my notes</p>
   </header>
 
   {% for boardTag in ["show", "movie", "game"] %}
@@ -37,11 +27,12 @@ layout: layouts/note.njk
 
     {% if pins.length > 0 %}
     <section class="fav-section" data-tag="{{ boardTag }}">
-      <h2 class="fav-section-title">{{ boardTag }}s</h2>
+      <div class="fav-section-head">
+        <h2 class="fav-section-title">{{ boardTag }}s</h2>
+        <span class="fav-section-count">{{ pins.length }} pinned</span>
+      </div>
       <div class="fav-grid">
         {% for note in pins %}
-        {#- Resolve cover: frontmatter keys first, then first <img> in the
-            rendered body (inline extraction — no custom filter needed). -#}
         {% set cover = "" %}
         {% if note.data["dg-cover"] %}
           {% set cover = note.data["dg-cover"] %}
@@ -57,14 +48,36 @@ layout: layouts/note.njk
             {% endif %}
           {% endif %}
         {% endif %}
+        {% set displayTags = [] %}
+        {% for t in (note.data.tags or []) %}
+          {% if t != boardTag and t != "note" %}
+            {% set _ = displayTags.push(t) %}
+          {% endif %}
+        {% endfor %}
         <a class="fav-pin" href="{{ note.url | url }}">
           {% if cover %}
-          <img class="fav-pin-cover" src="{{ cover }}" alt="{{ note.data.title or note.fileSlug }}" loading="lazy" />
+          <div class="fav-pin-cover-wrap">
+            <img class="fav-pin-cover" src="{{ cover }}" alt="{{ note.data.title or note.fileSlug }}" loading="lazy" />
+          </div>
+          {% else %}
+          {% set pinTitle = note.data.title or note.fileSlug %}
+          <div class="fav-pin-placeholder">{{ pinTitle.charAt(0) }}</div>
           {% endif %}
-          <span class="fav-pin-title">{{ note.data.title or note.fileSlug }}</span>
-          {% if note.data["dg-quote"] or note.data.quote %}
-          <span class="fav-pin-quote">{{ note.data["dg-quote"] or note.data.quote }}</span>
-          {% endif %}
+          <div class="fav-pin-body">
+            <span class="fav-pin-title">{{ note.data.title or note.fileSlug }}</span>
+            {% if displayTags.length > 0 %}
+            <span class="fav-pin-tags">
+              {% for t in displayTags %}
+                {% if loop.index <= 3 %}
+                  <span class="fav-pin-tag">{{ t }}</span>
+                {% endif %}
+              {% endfor %}
+            </span>
+            {% endif %}
+            {% if note.data["dg-quote"] or note.data.quote %}
+            <span class="fav-pin-quote">{{ note.data["dg-quote"] or note.data.quote }}</span>
+            {% endif %}
+          </div>
         </a>
         {% endfor %}
       </div>
