@@ -1,13 +1,227 @@
+/* MIDNIGHT BOTANICAL GARDEN — custom-style.scss
+   Photo: "Assorted tropical plants" by Jfietkau, Wikimedia Commons, CC0 1.0.
+   https://commons.wikimedia.org/wiki/File:Assorted_tropical_plants.jpg
+   Plain CSS only — no markdown fences, no backticks. */
+
+body,
+:where(.theme-dark),
+:where(.theme-light) {
+  --background-primary: #0b1020;
+  --background-primary-alt: #10162a;
+  --background-secondary: #10162a;
+  --background-secondary-alt: #141b30;
+  --text-normal: #f2efe4;
+  --text-muted: #c9c4b2;
+  --text-faint: #9a957f;
+  --text-accent: #9cc98f;
+  --text-accent-hover: #b6dcaa;
+  --interactive-accent: #8cbf7f;
+  --interactive-accent-hover: #a6d299;
+  --hr: #2a3147;
+}
+
 body {
-    /***
-      ADD YOUR CUSTOM STYLING HERE. (INSIDE THE body {...} section.)      ADD YOUR CUSTOM STYLING HERE. (INSIDE THE body {...} section.)
-      IT WILL TAKE PRECEDENCE OVER THE STYLING IN THE STYLE.CSS FILE.
-   ***/
-    //  background-color: white;
-    //  .content {
-    //   font-size: 14px;
-    //  }
-    //  h1 {
-    //   color: black;
-    //  }
+  background:
+    linear-gradient(rgba(11, 16, 32, 0.72), rgba(11, 16, 32, 0.72)),
+    url("https://upload.wikimedia.org/wikipedia/commons/8/86/Assorted_tropical_plants.jpg")
+      center top / cover no-repeat fixed #0b1020 !important;
+}
+
+:where(.theme-dark) .single_contained-wrapper,
+:where(.theme-dark) .single_contained,
+:where(.theme-dark) .sidebar,
+:where(.theme-dark) .site-header,
+:where(.theme-dark) footer {
+  background-color: rgba(11, 16, 32, 0.55) !important;
+  backdrop-filter: blur(8px);
+}
+
+body :where(blockquote) {
+  border-left: 3px solid #8cbf7f;
+  font-style: italic;
+}
+
+body :where(a) {
+  text-decoration-color: rgba(140, 191, 127, 0.6);
+}
+
+.fav-board {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.fav-board-header {
+  margin-bottom: 2.5rem;
+}
+
+.fav-board-header h1 {
+  font-size: 2.6rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.4rem;
+  color: var(--text-normal, #f2efe4);
+}
+
+.fav-board-header p {
+  opacity: 0.7;
+  margin: 0;
+  font-size: 1rem;
+  max-width: 40rem;
+}
+
+.fav-section {
+  margin-bottom: 3.5rem;
+}
+
+.fav-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--hr, #2a3147);
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.fav-section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  margin: 0;
+  color: var(--text-normal, #f2efe4);
+}
+
+.fav-section-count {
+  font-size: 0.85rem;
+  opacity: 0.6;
+  font-style: italic;
+}
+
+.fav-grid {
+  columns: 3 240px;
+  column-gap: 1.25rem;
+}
+
+.fav-pin {
+  display: block;
+  break-inside: avoid;
+  margin-bottom: 1.25rem;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--hr, rgba(255, 255, 255, 0.08));
+  background: rgba(16, 22, 42, 0.55);
+  backdrop-filter: blur(8px);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.fav-pin:hover {
+  transform: translateY(-4px);
+  border-color: rgba(140, 191, 127, 0.4);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.5);
+}
+
+.fav-pin-cover-wrap {
+  overflow: hidden;
+}
+
+.fav-pin-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.5s ease;
+}
+
+.fav-pin:hover .fav-pin-cover {
+  transform: scale(1.05);
+}
+
+.fav-pin-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 10rem;
+  background: linear-gradient(135deg, rgba(140, 191, 127, 0.15), rgba(156, 201, 143, 0.12));
+  font-size: 3rem;
+  font-weight: 600;
+  color: rgba(140, 191, 127, 0.6);
+}
+
+.fav-pin-body {
+  padding: 1.1rem 1.25rem 1.3rem;
+}
+
+.fav-pin-title {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 0.75rem;
+  color: var(--text-normal, #f2efe4);
+}
+
+.fav-pin-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.fav-pin-tag {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  background: rgba(156, 201, 143, 0.15);
+  color: #9cc98f;
+}
+
+.fav-pin-quote {
+  display: block;
+  font-size: 0.85rem;
+  font-style: italic;
+  opacity: 0.7;
+  line-height: 1.5;
+  color: var(--text-muted, #c9c4b2);
+}
+
+.garden-hero {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  border-radius: 18px;
+  padding: 4.5rem 1.5rem;
+  margin: 0 0 2rem;
+}
+
+.garden-hero-panel {
+  max-width: 640px;
+  padding: 1.75rem 2rem;
+  border-radius: 14px;
+  background: rgba(10, 18, 34, 0.72);
+  backdrop-filter: blur(6px);
+  color: #f4f1ea;
+}
+
+.garden-hero-panel h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2.4rem;
+  color: #f4f1ea;
+}
+
+.garden-hero-panel p {
+  margin: 0;
+  opacity: 0.85;
+  line-height: 1.6;
+}
+
+footer::after {
+  content: "Background: Assorted tropical plants by Jfietkau (CC0 1.0) — commons.wikimedia.org/wiki/File:Assorted_tropical_plants.jpg";
+  display: block;
+  margin-top: 1.25rem;
+  font-size: 0.72rem;
+  opacity: 0.65;
+  color: #c9c4b2;
 }
