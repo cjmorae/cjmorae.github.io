@@ -1,3 +1,6 @@
+/* 1. Repoint the theme color variables (both light and dark mode).
+   These variables are already used everywhere by the template,
+   so changing them recolors text, cards, and rules safely. */
 body,
 :where(.theme-dark),
 :where(.theme-light) {
@@ -15,6 +18,8 @@ body,
   --hr: #2a3147;
 }
 
+/* 2. The botanical photo behind everything, with a navy veil so
+   text stays readable. Painted on body only — no layout impact. */
 body {
   background:
     linear-gradient(rgba(11, 16, 32, 0.72), rgba(11, 16, 32, 0.72)),
@@ -22,15 +27,34 @@ body {
       center top / cover no-repeat fixed #0b1020 !important;
 }
 
-:where(.theme-dark) .single_contained-wrapper,
-:where(.theme-dark) .single_contained,
-:where(.theme-dark) .sidebar,
-:where(.theme-dark) .site-header,
-:where(.theme-dark) footer {
+/* 3. Let notes, cards, and sidebars show through with a soft tint
+   instead of solid paint — readable but still botanical.
+   IMPORTANT: must apply to BOTH light and dark themes, otherwise the
+   default opaque content containers cover the body background image. */
+.single_contained-wrapper,
+.single_contained,
+.sidebar,
+.site-header,
+.site-body,
+.page-header,
+footer,
+.content,
+article,
+.markdown-preview-sizer,
+.markdown-preview-section {
+  background-color: transparent !important;
+}
+
+.single_contained-wrapper,
+.single_contained,
+.sidebar,
+.site-header,
+footer {
   background-color: rgba(11, 16, 32, 0.55) !important;
   backdrop-filter: blur(8px);
 }
 
+/* 4. Small accents only. No sizing, spacing, or layout changes. */
 body :where(blockquote) {
   border-left: 3px solid #8cbf7f;
   font-style: italic;
@@ -40,6 +64,7 @@ body :where(a) {
   text-decoration-color: rgba(140, 191, 127, 0.6);
 }
 
+/* ---- Favorites board (favorites.njk) ---- */
 .fav-board {
   max-width: 1100px;
   margin: 0 auto;
@@ -92,6 +117,7 @@ body :where(a) {
   font-style: italic;
 }
 
+/* Pinterest-style masonry via CSS columns */
 .fav-grid {
   columns: 3 240px;
   column-gap: 1.25rem;
@@ -182,6 +208,23 @@ body :where(a) {
   color: var(--text-muted, #c9c4b2);
 }
 
+.fav-pin-echoes {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  font-style: italic;
+  opacity: 0.55;
+}
+
+/* ---- Hero: photo background with text in front ----
+   Used inside the gardenEntry (home) note as raw HTML:
+   <div class="garden-hero" style="background-image:url('https://...')">
+     <div class="garden-hero-panel">
+       <h1>your headline</h1>
+       <p>your subtitle</p>
+     </div>
+   </div>
+   The image URL is set right in the note — no code edits needed. */
 .garden-hero {
   position: relative;
   background-size: cover;
@@ -195,7 +238,7 @@ body :where(a) {
   max-width: 640px;
   padding: 1.75rem 2rem;
   border-radius: 14px;
-  background: rgba(10, 18, 34, 0.72);
+  background: rgba(10, 18, 34, 0.72); /* dark navy veil for readability */
   backdrop-filter: blur(6px);
   color: #f4f1ea;
 }
@@ -212,6 +255,7 @@ body :where(a) {
   line-height: 1.6;
 }
 
+/* 5. Photographer credit, appended after the footer text. */
 footer::after {
   content: "Background: Assorted tropical plants by Jfietkau (CC0 1.0) — commons.wikimedia.org/wiki/File:Assorted_tropical_plants.jpg";
   display: block;
