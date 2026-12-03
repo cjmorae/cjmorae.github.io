@@ -2,7 +2,10 @@
 {"dg-publish":true,"permalink":"/home/"}
 ---
 
-![stars]https://www.pexels.com/photo/stars-in-the-sky-at-night-4644813/
+```markdown
+![stars](https://images.pexels.com/photos/4644813/pexels-photo-4644813.jpeg?auto=compress&cs=tinysrgb&w=1600)
 
 # stars
- hello
+
+hello
+```
