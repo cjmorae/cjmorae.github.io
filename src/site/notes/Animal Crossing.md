@@ -13,4 +13,3 @@ A village that runs in real time, where the point is just to be there — fish, 
 > [[Animal Crossing\|Animal Crossing]] is the gentlest argument that routine can be a kind of joy.
 
 Pairs with [[Nintendogs\|Nintendogs]] — both made the DS feel like a small, warm room.
-```
